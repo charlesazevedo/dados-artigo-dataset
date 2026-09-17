@@ -1,0 +1,34 @@
+<?php
+/**
+ * filp_whoops:SNIPPET_0075
+ *
+ * Repositório .: filp/whoops
+ * Arquivo .....: src/Whoops/Exception/Inspector.php
+ * Linhas ......: 325-340
+ * Tipo ........: method
+ * Label .......: clean (confiança: low, origem: manual)
+ * Smells ......: nenhum
+ *
+ * Trecho extraído do dataset anotado de code smells em PHP.
+ * Metadados completos: output/fase5/dataset_final_multirepo.csv
+ */
+
+/**
+ * Determine if the frame can be used to fill in previous frame's missing info
+ * happens for call_user_func and call_user_func_array usages (PHP Bug #44428)
+ *
+ * @return bool
+ */
+protected function isValidNextFrame(array $frame)
+{
+    if (empty($frame['file'])) {
+        return false;
+    }
+    if (empty($frame['line'])) {
+        return false;
+    }
+    if (empty($frame['function']) || !stristr($frame['function'], 'call_user_func')) {
+        return false;
+    }
+    return true;
+}

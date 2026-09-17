@@ -1,0 +1,89 @@
+<?php
+/**
+ * serbanghita_Mobile-Detect:SNIPPET_0005
+ *
+ * Repositório .: serbanghita/Mobile-Detect
+ * Arquivo .....: tests/UserAgentTest.php
+ * Linhas ......: 24-126
+ * Tipo ........: method
+ * Label .......: smelly (confiança: high, origem: manual)
+ * Smells ......: Excessive Method Length (EML), Commented Out Code, High Method Complexity (HMC), Unconditional If (Useless Condition), Deep Nesting
+ *
+ * Trecho extraído do dataset anotado de code smells em PHP.
+ * Metadados completos: output/fase5/dataset_final_multirepo.csv
+ */
+
+public static function generateJson()
+{
+    //in case this gets run multiple times
+    if (count(self::$json) > 0) {
+        return self::$json;
+    }
+    //the json and PHP formatted files
+    $jsonFile = dirname(__FILE__) . '/ualist.json';
+    $phpFile = dirname(__FILE__) . '/UserAgentList.inc.php';
+    //currently stored as a PHP array
+    $list = include $phpFile;
+    //check recency of the file
+    if (file_exists($jsonFile) && is_readable($jsonFile)) {
+        //read the json file
+        $json = json_decode(file_get_contents($jsonFile), true);
+        //check that the hash matches
+        $hash = $json['hash'] ?? null;
+        if ($hash == sha1(serialize($list))) {
+            //file is up-to-date, just read the json file
+            self::$json = $json['user_agents'];
+            return self::$json;
+        }
+    }
+    //uses the UserAgentList.inc.php to generate a json file
+    if (file_exists($jsonFile) && !is_writable($jsonFile)) {
+        throw new \RuntimeException("Need to be able to create/update {$jsonFile} from UserAgentList.inc.php.");
+    }
+    if (!is_writable(dirname($jsonFile))) {
+        throw new \RuntimeException("Insufficient permissions to create this file: {$jsonFile}");
+    }
+    $json = array();
+    foreach ($list as $vendor => $vendorList) {
+        foreach ($vendorList as $userAgent => $props) {
+            if (is_int($userAgent)) {
+                //this means that the user agent is the props
+                $userAgent = $props;
+                $props = array();
+            }
+            $tmp = array('vendor' => $vendor, 'user_agent' => $userAgent);
+            // Get all dynamic functions to allow test checking.
+            // e.g. "isHuawei"
+            //                $tmpDynamicFunctions = array_filter($props, function($value) {
+            //                    return !in_array($value, ['isMobile', 'isTablet', 'version', 'model']);
+            //                });
+            if (isset($props['isMobile'])) {
+                $tmp['mobile'] = $props['isMobile'];
+            }
+            if (isset($props['isTablet'])) {
+                $tmp['tablet'] = $props['isTablet'];
+            }
+            if (isset($props['version'])) {
+                $tmp['version'] = $props['version'];
+            }
+            if (isset($props['model'])) {
+                $tmp['model'] = $props['model'];
+            }
+            if (isset($props['vendorCheck'])) {
+                $tmp['vendorCheck'] = $props['vendorCheck'];
+            }
+            $json[] = $tmp;
+        }
+    }
+    //save the hash
+    $hash = sha1(serialize($list));
+    $json = array('hash' => $hash, 'user_agents' => $json);
+    if (defined('JSON_PRETTY_PRINT')) {
+        $jsonString = json_encode($json, JSON_PRETTY_PRINT);
+    } else {
+        $jsonString = json_encode($json);
+    }
+    file_put_contents($jsonFile, $jsonString);
+    self::$json = $json['user_agents'];
+    return self::$json;
+}

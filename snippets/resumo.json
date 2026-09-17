@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-09-17T12:26:49.452096+00:00",
+  "dataset_origem": "/home/charles/Documentos/doutorado/dataset-php/output/fase5/dataset_final_multirepo.csv",
+  "diretorio_snippets": "/home/charles/Documentos/doutorado/dataset-php/output/fase5/snippets",
+  "total_snippets": 948,
+  "snippets_sem_codigo": [],
+  "snippets_por_repo": {
+    "aimeos/aimeos-laravel": 72,
+    "api-platform/api-platform": 67,
+    "barryvdh/laravel-ide-helper": 120,
+    "filp/whoops": 114,
+    "lcobucci/jwt": 109,
+    "phpDocumentor/ReflectionDocBlock": 108,
+    "serbanghita/Mobile-Detect": 57,
+    "spatie/laravel-permission": 128,
+    "tymondesigns/jwt-auth": 107,
+    "vlucas/phpdotenv": 66
+  },
+  "snippets_por_label": {
+    "clean": 431,
+    "smelly": 517
+  }
+}

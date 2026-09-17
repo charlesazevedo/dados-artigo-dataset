@@ -1,0 +1,38 @@
+<?php
+/**
+ * lcobucci_jwt:SNIPPET_0047
+ *
+ * Repositório .: lcobucci/jwt
+ * Arquivo .....: src/Validation/Constraint/SignedWithUntilDate.php
+ * Linhas ......: 14-47
+ * Tipo ........: class
+ * Label .......: smelly (confiança: high, origem: manual)
+ * Smells ......: Static Coupling, Unnecessary Object Allocation, Dead Code
+ *
+ * Trecho extraído do dataset anotado de code smells em PHP.
+ * Metadados completos: output/fase5/dataset_final_multirepo.csv
+ */
+
+final readonly class SignedWithUntilDate implements SignedWithInterface
+{
+    private SignedWith $verifySignature;
+    private ClockInterface $clock;
+    public function __construct(Signer $signer, Signer\Key $key, private DateTimeImmutable $validUntil, ?ClockInterface $clock = null)
+    {
+        $this->verifySignature = new SignedWith($signer, $key);
+        $this->clock = $clock ?? new class implements ClockInterface
+        {
+            public function now(): DateTimeImmutable
+            {
+                return new DateTimeImmutable();
+            }
+        };
+    }
+    public function assert(Token $token): void
+    {
+        if ($this->validUntil < $this->clock->now()) {
+            throw ConstraintViolation::error('This constraint was only usable until ' . $this->validUntil->format(DateTimeInterface::RFC3339), $this);
+        }
+        $this->verifySignature->assert($token);
+    }
+}

@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-08-21T17:48:13.956126+00:00",
+  "input": {
+    "eligibility_source": "varredura de output/repositorios/",
+    "batch_summary": null,
+    "total_repositories": 10,
+    "eligible_repositories": 10
+  },
+  "output": {
+    "dataset_csv": "output/fase5/dataset_final_multirepo.csv",
+    "dataset_csv_planilha": "output/fase5/dataset_final_multirepo_planilha.csv",
+    "summary_json": "output/fase5/batch_dataset_summary.json",
+    "rows": 948,
+    "columns": 52
+  },
+  "repositories": {
+    "included": [
+      {
+        "repo_name": "aimeos/aimeos-laravel",
+        "dataset_file": "/app/output/repositorios/aimeos_aimeos-laravel/fase5/dataset_final.csv",
+        "rows": 72
+      },
+      {
+        "repo_name": "api-platform/api-platform",
+        "dataset_file": "/app/output/repositorios/api-platform_api-platform/fase5/dataset_final.csv",
+        "rows": 67
+      },
+      {
+        "repo_name": "barryvdh/laravel-ide-helper",
+        "dataset_file": "/app/output/repositorios/barryvdh_laravel-ide-helper/fase5/dataset_final.csv",
+        "rows": 120
+      },
+      {
+        "repo_name": "filp/whoops",
+        "dataset_file": "/app/output/repositorios/filp_whoops/fase5/dataset_final.csv",
+        "rows": 114
+      },
+      {
+        "repo_name": "lcobucci/jwt",
+        "dataset_file": "/app/output/repositorios/lcobucci_jwt/fase5/dataset_final.csv",
+        "rows": 109
+      },
+      {
+        "repo_name": "phpDocumentor/ReflectionDocBlock",
+        "dataset_file": "/app/output/repositorios/phpDocumentor_ReflectionDocBlock/fase5/dataset_final.csv",
+        "rows": 108
+      },
+      {
+        "repo_name": "serbanghita/Mobile-Detect",
+        "dataset_file": "/app/output/repositorios/serbanghita_Mobile-Detect/fase5/dataset_final.csv",
+        "rows": 57
+      },
+      {
+        "repo_name": "spatie/laravel-permission",
+        "dataset_file": "/app/output/repositorios/spatie_laravel-permission/fase5/dataset_final.csv",
+        "rows": 128
+      },
+      {
+        "repo_name": "tymondesigns/jwt-auth",
+        "dataset_file": "/app/output/repositorios/tymondesigns_jwt-auth/fase5/dataset_final.csv",
+        "rows": 107
+      },
+      {
+        "repo_name": "vlucas/phpdotenv",
+        "dataset_file": "/app/output/repositorios/vlucas_phpdotenv/fase5/dataset_final.csv",
+        "rows": 66
+      }
+    ],
+    "missing_dataset": [],
+    "inconsistent_repo": [],
+    "rows_per_repo": {
+      "aimeos/aimeos-laravel": 72,
+      "api-platform/api-platform": 67,
+      "barryvdh/laravel-ide-helper": 120,
+      "filp/whoops": 114,
+      "lcobucci/jwt": 109,
+      "phpDocumentor/ReflectionDocBlock": 108,
+      "serbanghita/Mobile-Detect": 57,
+      "spatie/laravel-permission": 128,
+      "tymondesigns/jwt-auth": 107,
+      "vlucas/phpdotenv": 66
+    }
+  }
+}
